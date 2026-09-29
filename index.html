@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuel Joseph Abraham | AI Engineer & Backend Developer Portfolio</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Personal portfolio of Manuel Joseph Abraham, BTech AI & Data Science Student, Backend AI Engineer and Frontend Engineer.">
+    <meta name="keywords" content="Manuel Joseph Abraham, AI Engineer, Backend Developer, Frontend Engineer, Amal Jyothi, Data Science, Portfolio, Web Developer">
+    <meta name="author" content="Manuel Joseph Abraham">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Background Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Manuel<span>.</span></a>
+            
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-content fade-up">
+                <span class="greeting">Hello, I'm</span>
+                <h1 class="hero-name">Manuel Joseph Abraham</h1>
+                <div class="hero-roles">
+                    <p class="hero-role-line">BTech AI and Data Science Student</p>
+                    <p class="hero-role-line">Backend AI Engineer</p>
+                    <p class="hero-role-line">Frontend Engineer</p>
+                </div>
+                <div class="role-wrapper">
+                    <span id="typewriter" class="accent-text"></span><span class="cursor">|</span>
+                </div>
+                <p class="hero-description">
+                    Passionate Computer Science student specializing in building high-performance backend systems, training AI models, and creating modern digital experiences. I focus on writing clean, scalable, and user-centric code.
+                </p>
+                
+                <div class="social-links">
+                    <a href="https://github.com/Mj-Abraham" target="_blank" aria-label="GitHub" class="social-icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/manuel-joseph-abraham" target="_blank" aria-label="LinkedIn" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Contact Me <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="hero-graphic fade-up">
+                <div class="hexagon-wrapper">
+                    <div class="hexagon-glow"></div>
+                    <div class="hexagon-frame">
+                        <img src="avatar.JPG" alt="Manuel Joseph Abraham profile photo" class="profile-avatar">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <a href="#about" aria-label="Scroll Down"><i class="fa-solid fa-chevron-down"></i></a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-visual">
+                    <div class="glass-card portrait-card">
+                        <div class="portrait-wrapper">
+                            <img src="avatar.JPG" alt="Manuel Joseph Abraham portrait" class="about-portrait">
+                        </div>
+                    </div>
+                </div>
+                <div class="about-info">
+                    <h3>Aspiring AI Engineer & Backend Developer</h3>
+                    <p class="bio-text">
+                        Currently studying BTech AI and Data Science at Amal Jyothi College of Engineering. From my very first line of code, I became fascinated by how logic structures can shape intelligent behaviors. My goal is to build backend systems that don't just store data, but interpret it to drive automated actions and decisions.
+                    </p>
+                    
+                    <div class="extra-info" id="extended-bio">
+                        <div class="info-group">
+                            <h4><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+                            <p><strong>BTech AI and Data Science</strong></p>
+                            <p>Currently studying at Amal Jyothi College of Engineering</p>
+                        </div>
+                        <div class="info-group">
+                            <h4><i class="fa-solid fa-heart"></i> Interests</h4>
+                            <p>Backend Engineering, Frontend Engineering</p>
+                        </div>
+                    </div>
+
+                    <button id="read-more-btn" class="btn btn-secondary">Read More <i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid skills-grid-single">
+                <div class="glass-card skill-card tilt-element">
+                    <div class="skill-header">
+                        <i class="fa-solid fa-code icon-cyan"></i>
+                        <h3>Technologies</h3>
+                    </div>
+                    <div class="skills-tags-container">
+                        <div class="skill-badge"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                        <div class="skill-badge"><i class="fa-brands fa-html5"></i><span>HTML</span></div>
+                        <div class="skill-badge"><i class="fa-solid fa-database"></i><span>MySQL</span></div>
+                        <div class="skill-badge"><i class="fa-brands fa-java"></i><span>Java</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience / Education Timeline Section -->
+    <section id="experience" class="timeline-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                
+                <!-- Timeline Item -->
+                <div class="timeline-item single scroll-reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-card">
+                        <span class="timeline-date">2025 - Present</span>
+                        <h3>B.Tech in Artificial Intelligence & Data Science</h3>
+                        <h4 class="company">Amal Jyothi College of Engineering</h4>
+                        <p class="timeline-description">
+                            Deepening knowledge of computer science core modules. Actively learning algorithms, neural network design, and statistics for big data applications. Running various micro-projects under university guidelines.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <!-- Project Case Study 1 -->
+                <div class="glass-card project-card tilt-element">
+                    <div class="project-image-wrapper">
+                        <img src="password_checker_preview.png" alt="Password Strength Checker Preview" class="project-img">
+                        <div class="project-overlay">
+                            <div class="overlay-buttons">
+                                <a href="https://github.com/Mj-Abraham/Password-Checker" target="_blank" class="overlay-btn" aria-label="View Source Code"><i class="fa-brands fa-github"></i> Source</a>
+                                <a href="#" class="overlay-btn" aria-label="View Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Password Strength Checker</h3>
+                        <p class="project-desc">
+                            An analytical tool built to inspect, score, and improve password complexities. Provides real-time interactive assessment matrices and classifies inputs into security bands (Easy, Normal, Hard, Secure) using custom entropy-based models.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">CSS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Mj-Abraham/Password-Checker" target="_blank" class="project-link-btn"><i class="fa-brands fa-github"></i> Repository</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+                <!-- Contact info -->
+                <div class="contact-info-panel">
+                    <h3>Contact Information</h3>
+                    <p>Have an interesting project, internship opportunity, or want to discuss machine learning? Reach out and let's collaborate.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:manueljosephabraham2006@gmail.com">manueljosephabraham2006@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h4>Phone</h4>
+                                <span>+91 9061108472</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h4>Location</h4>
+                                <span>India</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modern map visualizer mock -->
+                    <div class="map-mockup">
+                        <div class="map-overlay">
+                            <span class="map-pointer"><i class="fa-solid fa-location-crosshairs"></i></span>
+                            <span class="map-pulse"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact form -->
+                <div class="glass-card contact-form-card">
+                    <form id="contact-form" action="https://formsubmit.co/manueljosephabraham2006@gmail.com" method="POST">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_subject" value="New Portfolio Contact Submission">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required placeholder="Collaboration Idea">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">Send Message <i class="fa-regular fa-paper-plane"></i></button>
+                    </form>
+                    <div id="form-feedback" class="form-feedback"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#home" class="logo">Manuel<span>.</span></a>
+                <p>BTech AI & Data Science Student | Backend AI Engineer | Frontend Engineer</p>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Manuel Joseph Abraham. All rights reserved.</p>
+                <p class="made-with">Made with <i class="fa-solid fa-heart icon-red"></i> using HTML, CSS & JavaScript</p>
+                
+                <div class="footer-socials">
+                    <a href="https://github.com/Mj-Abraham" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/manuel-joseph-abraham" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
