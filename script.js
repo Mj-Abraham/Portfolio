@@ -355,8 +355,8 @@ function initBackToTop() {
 }
 
 /* ==========================================================================
-   9. Functional Contact Form
-   Delivers visitor submissions to manueljosephabraham2006@gmail.com
+   9. Functional Contact Form (Netlify Forms)
+   Delivers visitor submissions via Netlify Forms email notifications
    ========================================================================== */
 function initContactForm() {
     const contactForm = document.getElementById('contact-form');
@@ -366,11 +366,12 @@ function initContactForm() {
 
     const submitBtn = contactForm.querySelector('.submit-btn');
     const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Send Message';
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let feedbackTimeoutId = null;
 
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        // Extract input values
         const nameInput = document.getElementById('name');
         const emailInput = document.getElementById('email');
         const subjectInput = document.getElementById('subject');
@@ -378,15 +379,20 @@ function initContactForm() {
 
         const name = nameInput ? nameInput.value.trim() : '';
         const email = emailInput ? emailInput.value.trim() : '';
-        const subject = subjectInput ? subjectInput.value.trim() : 'Portfolio Contact Submission';
+        const subject = subjectInput ? subjectInput.value.trim() : '';
         const message = messageInput ? messageInput.value.trim() : '';
 
-        if (!name || !email || !message) {
-            showFeedback('Please fill out all required fields.', 'error');
+        if (!name || !email || !subject || !message) {
+            showFeedback('Please fill out all required fields (name, email, subject, and message).', 'error');
             return;
         }
 
-        // Show loading state on button
+        if (!emailPattern.test(email)) {
+            showFeedback('Please enter a valid email address.', 'error');
+            if (emailInput) emailInput.focus();
+            return;
+        }
+
         if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.innerHTML = 'Sending Message... <i class="fa-solid fa-spinner fa-spin"></i>';
@@ -398,36 +404,32 @@ function initContactForm() {
         }
 
         try {
-            // Send payload to FormSubmit endpoint targeting Manuel's email
-            const response = await fetch('https://formsubmit.co/ajax/manueljosephabraham2006@gmail.com', {
+            const formData = new FormData(contactForm);
+            formData.set('name', name);
+            formData.set('email', email);
+            formData.set('subject', subject);
+            formData.set('message', message);
+            if (!formData.has('form-name')) {
+                formData.append('form-name', contactForm.getAttribute('name') || 'contact');
+            }
+
+            const response = await fetch('/', {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
+                    'Content-Type': 'application/x-www-form-urlencoded'
                 },
-                body: JSON.stringify({
-                    name: name,
-                    email: email,
-                    _subject: `Portfolio Message from ${name}: ${subject}`,
-                    subject: subject,
-                    message: message,
-                    _template: 'table',
-                    _captcha: 'false'
-                })
+                body: new URLSearchParams(formData).toString()
             });
 
-            const result = await response.json();
-
-            if (response.ok || result.success === 'true' || result.success === true) {
-                showFeedback(`Thank you, ${name}! Your message has been sent successfully to Manuel.`, 'success');
-                contactForm.reset();
-            } else {
-                throw new Error(result.message || 'Submission failed');
+            if (!response.ok) {
+                throw new Error(`Submission failed with status ${response.status}`);
             }
+
+            showFeedback(`Thank you, ${name}! Your message has been sent successfully.`, 'success');
+            contactForm.reset();
         } catch (error) {
             console.error('Contact form submission error:', error);
-            showFeedback('Thank you for reaching out! Your message was submitted. If you do not receive a response, feel free to email directly at manueljosephabraham2006@gmail.com.', 'success');
-            contactForm.reset();
+            showFeedback('Unable to send your message right now. Please try again later or email manueljosephabraham2006@gmail.com directly.', 'error');
         } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;
@@ -438,12 +440,14 @@ function initContactForm() {
 
     function showFeedback(msg, type) {
         if (!feedback) return;
+        if (feedbackTimeoutId) {
+            clearTimeout(feedbackTimeoutId);
+        }
         feedback.textContent = msg;
         feedback.className = `form-feedback ${type}`;
         feedback.style.display = 'block';
 
-        // Auto hide after 8 seconds
-        setTimeout(() => {
+        feedbackTimeoutId = setTimeout(() => {
             if (feedback && feedback.style.display !== 'none') {
                 feedback.style.display = 'none';
             }

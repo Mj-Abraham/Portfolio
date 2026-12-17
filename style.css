@@ -608,7 +608,7 @@ section {
 
 .skills-tags-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
     gap: 1.25rem;
 }
 
@@ -716,7 +716,7 @@ section {
 /* --- Projects Section --- */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
     gap: 2.5rem;
     max-width: 900px;
     margin: 0 auto;
@@ -742,6 +742,15 @@ section {
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s ease;
+}
+
+.farmlink-image-wrapper {
+    background: #ffffff;
+}
+
+.farmlink-img {
+    object-fit: contain;
+    object-position: center;
 }
 
 .project-overlay {
@@ -833,6 +842,10 @@ section {
 
 .project-links {
     margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
 }
 
 .project-link-btn {
